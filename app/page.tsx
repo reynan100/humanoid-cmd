@@ -4,17 +4,9 @@ import { motion } from "framer-motion";
 import { SplineScene } from "@/components/ui/splite";
 import { Spotlight } from "@/components/ui/spotlight";
 import { Card } from "@/components/ui/card";
+import { fadeUp, fadeUpSlow } from "@/lib/animations";
 import { ArrowRight, ChevronDown, Bot, Cpu, Zap } from "lucide-react";
 import Link from "next/link";
-
-const fadeUp = {
-  hidden: { opacity: 0, y: 40 },
-  show: (i = 0) => ({
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.7, delay: i * 0.15, ease: [0.25, 0.1, 0.25, 1] },
-  }),
-};
 
 const stats = [
   { value: "38+", label: "Active Projects" },
@@ -31,9 +23,8 @@ const quickLinks = [
 export default function HomePage() {
   return (
     <main className="min-h-screen bg-[#0A0A0B]">
-      {/* ── Hero ── */}
+      {/* Hero */}
       <section className="relative min-h-screen flex flex-col overflow-hidden">
-        {/* Background grid */}
         <div
           className="absolute inset-0 opacity-[0.03]"
           style={{
@@ -49,7 +40,7 @@ export default function HomePage() {
           <div className="flex-1 max-w-7xl mx-auto w-full px-6 flex flex-col lg:flex-row items-center justify-between pt-28 pb-16 gap-8">
             {/* Left */}
             <div className="flex-1 max-w-xl z-10">
-              <motion.div variants={fadeUp} custom={0} initial="hidden" animate="show">
+              <motion.div variants={fadeUpSlow} custom={0} initial="hidden" animate="show">
                 <span className="inline-flex items-center gap-2 text-xs font-mono text-cyan-400 bg-cyan-400/10 border border-cyan-400/20 rounded-full px-3 py-1 mb-6">
                   <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse" />
                   2025 — The Humanoid Era Begins
@@ -57,7 +48,7 @@ export default function HomePage() {
               </motion.div>
 
               <motion.h1
-                variants={fadeUp}
+                variants={fadeUpSlow}
                 custom={1}
                 initial="hidden"
                 animate="show"
@@ -71,7 +62,7 @@ export default function HomePage() {
               </motion.h1>
 
               <motion.p
-                variants={fadeUp}
+                variants={fadeUpSlow}
                 custom={2}
                 initial="hidden"
                 animate="show"
@@ -82,7 +73,7 @@ export default function HomePage() {
               </motion.p>
 
               <motion.div
-                variants={fadeUp}
+                variants={fadeUpSlow}
                 custom={3}
                 initial="hidden"
                 animate="show"
@@ -102,9 +93,8 @@ export default function HomePage() {
                 </Link>
               </motion.div>
 
-              {/* Stats */}
               <motion.div
-                variants={fadeUp}
+                variants={fadeUpSlow}
                 custom={4}
                 initial="hidden"
                 animate="show"
@@ -134,7 +124,6 @@ export default function HomePage() {
             </motion.div>
           </div>
 
-          {/* Scroll hint */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -149,7 +138,7 @@ export default function HomePage() {
         </Card>
       </section>
 
-      {/* ── Quick Nav Cards ── */}
+      {/* Quick Nav Cards */}
       <section id="explore" className="max-w-7xl mx-auto px-6 py-24">
         <motion.div
           initial="hidden"

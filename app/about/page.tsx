@@ -1,19 +1,11 @@
 "use client";
 
-import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
+import { motion, useInView } from "framer-motion";
 import { Spotlight } from "@/components/ui/spotlight";
 import { Card } from "@/components/ui/card";
+import { fadeUp } from "@/lib/animations";
 import { Calendar, ChevronRight } from "lucide-react";
-
-const fadeUp = {
-  hidden: { opacity: 0, y: 32 },
-  show: (i = 0) => ({
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.7, delay: i * 0.1, ease: [0.25, 0.1, 0.25, 1] },
-  }),
-};
 
 const timeline = [
   {
@@ -74,16 +66,9 @@ const timeline = [
   },
 ];
 
-function TimelineItem({
-  item,
-  index,
-}: {
-  item: (typeof timeline)[0];
-  index: number;
-}) {
+function TimelineItem({ item, index }: { item: (typeof timeline)[0]; index: number }) {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: "-60px" });
-
   return (
     <motion.div
       ref={ref}
@@ -92,11 +77,8 @@ function TimelineItem({
       transition={{ duration: 0.6, delay: index * 0.05 }}
       className="relative pl-10 pb-10"
     >
-      {/* Vertical line */}
       <div className="absolute left-3 top-6 bottom-0 w-px bg-white/8" />
-      {/* Dot */}
-      <div className={`absolute left-[7px] top-1.5 w-3 h-3 rounded-full ${item.dot} shadow-[0_0_8px_2px] opacity-80`} />
-
+      <div className={`absolute left-[7px] top-1.5 w-3 h-3 rounded-full ${item.dot} opacity-80`} />
       <Card className={`bg-white/[0.02] border ${item.color} p-6 hover:bg-white/[0.04] transition-colors`}>
         <div className="flex items-center gap-2 mb-3">
           <Calendar size={13} className="text-white/30" />
@@ -112,11 +94,9 @@ function TimelineItem({
 export default function AboutPage() {
   return (
     <main className="min-h-screen bg-[#0A0A0B] pt-16">
-      {/* Hero */}
       <section className="relative overflow-hidden py-28">
         <div className="absolute inset-0 bg-[#0A0A0B]/80" />
         <Spotlight className="-top-40 left-0 md:left-80 md:-top-20" fill="cyan" />
-
         <div className="relative max-w-7xl mx-auto px-6">
           <motion.div variants={fadeUp} custom={0} initial="hidden" animate="show">
             <span className="inline-block text-xs font-mono font-semibold tracking-[0.2em] text-cyan-400 uppercase mb-4">
@@ -144,13 +124,11 @@ export default function AboutPage() {
             className="mt-6 text-lg text-neutral-400 max-w-2xl leading-relaxed"
           >
             Humanoid robots are bipedal machines engineered to operate in spaces designed
-            for humans — using our doors, stairs, tools, and vehicles. From science fiction
-            to factory floors, here's how we got here.
+            for humans. From science fiction to factory floors, here&apos;s how we got here.
           </motion.p>
         </div>
       </section>
 
-      {/* What are humanoid robots */}
       <section className="max-w-7xl mx-auto px-6 pb-24">
         <motion.div
           initial="hidden"
@@ -160,18 +138,9 @@ export default function AboutPage() {
           className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-24"
         >
           {[
-            {
-              title: "General Purpose",
-              body: "Unlike task-specific robots, humanoids handle diverse environments without hardware redesigns — from warehouses to operating rooms.",
-            },
-            {
-              title: "Human-Compatible",
-              body: "They use the same infrastructure we already built: doors, stairs, vehicles, tools. No changes needed to the world around us.",
-            },
-            {
-              title: "AI-Native",
-              body: "Large vision-language models give humanoids contextual understanding and the ability to follow natural language instructions in real time.",
-            },
+            { title: "General Purpose", body: "Unlike task-specific robots, humanoids handle diverse environments without hardware redesigns — from warehouses to operating rooms." },
+            { title: "Human-Compatible", body: "They use the same infrastructure we already built: doors, stairs, vehicles, tools. No changes needed to the world around us." },
+            { title: "AI-Native", body: "Large vision-language models give humanoids contextual understanding and the ability to follow natural language instructions in real time." },
           ].map((card, i) => (
             <motion.div key={card.title} variants={fadeUp} custom={i}>
               <Card className="p-8 bg-white/[0.02] border-white/8 h-full hover:border-cyan-500/20 transition-colors">
@@ -183,7 +152,6 @@ export default function AboutPage() {
           ))}
         </motion.div>
 
-        {/* Timeline */}
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -191,12 +159,8 @@ export default function AboutPage() {
           transition={{ duration: 0.6 }}
           className="mb-16"
         >
-          <span className="text-xs font-mono font-semibold tracking-[0.2em] text-cyan-400 uppercase">
-            Timeline
-          </span>
-          <h2 className="mt-3 text-3xl sm:text-4xl font-bold text-white tracking-tight">
-            A Century of Progress
-          </h2>
+          <span className="text-xs font-mono font-semibold tracking-[0.2em] text-cyan-400 uppercase">Timeline</span>
+          <h2 className="mt-3 text-3xl sm:text-4xl font-bold text-white tracking-tight">A Century of Progress</h2>
         </motion.div>
 
         <div className="max-w-3xl">
